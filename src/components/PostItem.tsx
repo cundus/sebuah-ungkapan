@@ -25,9 +25,11 @@ function formatTime(iso: string): string {
 export default function PostItem({
   post,
   isOwner,
+  htmlId,
 }: {
   post: Post;
   isOwner: boolean;
+  htmlId?: string;
 }) {
   const router = useRouter();
   const [editing, setEditing] = useState(false);
@@ -59,7 +61,10 @@ export default function PostItem({
   }
 
   return (
-    <article className="rounded-2xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900">
+    <article
+      id={htmlId}
+      className="rounded-2xl border border-neutral-200 bg-white p-4 dark:border-neutral-800 dark:bg-neutral-900"
+    >
       {editing ? (
         <form action={save}>
           <input type="hidden" name="id" value={post.id} />

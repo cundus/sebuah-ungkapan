@@ -1,7 +1,13 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { isOwner } from "@/lib/auth";
 import LoginForm from "./LoginForm";
+
+export const metadata: Metadata = {
+  title: "Masuk",
+  robots: { index: false, follow: false },
+};
 
 export default async function LoginPage() {
   if (await isOwner()) redirect("/");
