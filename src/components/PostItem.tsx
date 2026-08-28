@@ -22,7 +22,13 @@ function formatTime(iso: string): string {
   });
 }
 
-export default function PostItem({ post }: { post: Post }) {
+export default function PostItem({
+  post,
+  isOwner,
+}: {
+  post: Post;
+  isOwner: boolean;
+}) {
   const router = useRouter();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(post.content);
@@ -93,23 +99,27 @@ export default function PostItem({ post }: { post: Post }) {
           <div className="mt-3 flex items-center gap-3 text-xs text-neutral-400">
             <time dateTime={post.createdAt}>{formatTime(post.createdAt)}</time>
             {edited ? <span>· disunting</span> : null}
-            <span className="flex-1" />
-            <button
-              onClick={() => setEditing(true)}
-              className="hover:text-neutral-700 dark:hover:text-neutral-200"
-            >
-              Sunting
-            </button>
-            <form action={remove}>
-              <input type="hidden" name="id" value={post.id} />
-              <button
-                type="submit"
-                disabled={busy}
-                className="text-red-500 hover:text-red-700 disabled:opacity-40"
-              >
-                Hapus
-              </button>
-            </form>
+            {isOwner ? (
+              <>
+                <span className="flex-1" />
+                <button
+                  onClick={() => setEditing(true)}
+                  className="hover:text-neutral-700 dark:hover:text-neutral-200"
+                >
+                  Sunting
+                </button>
+                <form action={remove}>
+                  <input type="hidden" name="id" value={post.id} />
+                  <button
+                    type="submit"
+                    disabled={busy}
+                    className="text-red-500 hover:text-red-700 disabled:opacity-40"
+                  >
+                    Hapus
+                  </button>
+                </form>
+              </>
+            ) : null}
           </div>
         </>
       )}

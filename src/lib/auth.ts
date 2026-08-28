@@ -1,3 +1,5 @@
+import { cookies } from "next/headers";
+
 export const SESSION_COOKIE = "su_session";
 
 function requireEnv(name: string): string {
@@ -14,7 +16,7 @@ function toHex(buffer: ArrayBuffer): string {
 
 /**
  * Token sesi = HMAC-SHA256(AUTH_SECRET, "authorized:" + APP_PASSWORD).
- * Nilainya stabil selama password & secret tidak berubah, jadi middleware
+ * Nilainya stabil selama password & secret tidak berubah, jadi pemanggil
  * cukup membandingkan cookie dengan token yang dihitung ulang.
  */
 export async function sessionToken(): Promise<string> {
@@ -46,4 +48,13 @@ export async function isValidSession(value: string | undefined): Promise<boolean
     diff |= value.charCodeAt(i) ^ expected.charCodeAt(i);
   }
   return diff === 0;
+}
+
+/**
+ * Apakah request saat ini datang dari pemilik (sudah login)?
+ * Dipakai di Server Component & Server Action untuk membatasi sunting/hapus.
+ */
+export async function isOwner(): Promise<boolean> {
+  const jar = await cookies();
+  return isValidSession(jar.get(SESSION_COOKIE)?.value);
 }

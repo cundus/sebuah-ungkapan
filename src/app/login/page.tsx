@@ -1,7 +1,11 @@
 import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { isOwner } from "@/lib/auth";
 import LoginForm from "./LoginForm";
 
-export default function LoginPage() {
+export default async function LoginPage() {
+  if (await isOwner()) redirect("/");
+
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-5">
       <h1 className="text-2xl font-bold tracking-tight">Sebuah Ungkapan</h1>
